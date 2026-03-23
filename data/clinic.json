@@ -1,0 +1,39 @@
+{
+  "patients": [
+    {
+      "id": "A-004",
+      "name": "www",
+      "phone": "092016199",
+      "date": "2026-03-25",
+      "status": "waiting",
+      "bookedAt": "2026-03-22T17:52:45.563Z",
+      "consultationStartedAt": null
+    },
+    {
+      "id": "A-005",
+      "name": "nnn",
+      "phone": "8888",
+      "date": "2026-03-25",
+      "status": "waiting",
+      "bookedAt": "2026-03-22T18:04:15.547Z",
+      "consultationStartedAt": null
+    }
+  ],
+  "currentTicketNumber": 0,
+  "consultationStartTime": "15:00",
+  "delayMinutes": 0,
+  "lastUpdated": "2026-03-23T15:46:08.245Z",
+  "availability": {
+    "days": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "startTime": "10:00",
+    "endTime": "18:00"
+  }
+}

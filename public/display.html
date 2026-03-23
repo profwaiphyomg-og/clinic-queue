@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waiting Room Display - Dr Wai Phyo Maung's Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2D5A4A;
+      --secondary: #4A7C6F;
+      --accent: #C9A962;
+      --bg: #FAFBFA;
+      --text: #1A2E28;
+      --text-muted: #6B7C78;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, #F8FAF9 0%, #EEF2F0 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+      background: var(--surface);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+
+    .clinic-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(45, 90, 74, 0.25);
+    }
+
+    .logo svg {
+      width: 32px;
+      height: 32px;
+      fill: white;
+    }
+
+    .clinic-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .clinic-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Live Indicator */
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .last-updated {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    /* Now Serving Section */
+    .now-serving {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .now-serving-label {
+      font-size: 16px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .now-serving-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 180px;
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .now-serving-number.bounce {
+      animation: bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.15); }
+      60% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    /* Next Up Section */
+    .next-up {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 32px 48px;
+      box-shadow: 0 8px 40px rgba(45, 90, 74, 0.1);
+      text-align: center;
+    }
+
+    .next-up-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .next-up-ticket {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 48px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Decorative Elements */
+    .decoration {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .decoration-1 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, rgba(45, 90, 74, 0.1), transparent);
+      top: -100px;
+      right: -100px;
+    }
+
+    .decoration-2 {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(201, 169, 98, 0.1), transparent);
+      bottom: -50px;
+      left: -50px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 80px;
+    }
+
+    .empty-state svg {
+      width: 120px;
+      height: 120px;
+      fill: #E8EBEA;
+      margin-bottom: 24px;
+    }
+
+    .empty-state p {
+      font-size: 24px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .clinic-name {
+        font-size: 20px;
+      }
+
+      .now-serving-number {
+        font-size: 120px;
+      }
+
+      .next-up-ticket {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="decoration decoration-1"></div>
+  <div class="decoration decoration-2"></div>
+
+  <header class="header">
+    <div class="clinic-info">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      </div>
+      <div>
+        <div class="clinic-name">Dr Wai Phyo Maung's Clinic</div>
+        <div class="clinic-sub">Premium Healthcare Services</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="live-indicator">
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          <span>Live</span>
+        </div>
+      </div>
+      <div class="last-updated" id="lastUpdated">Updated just now</div>
+    </div>
+  </header>
+
+  <main class="main" id="mainContent">
+    <div class="now-serving">
+      <div class="now-serving-label">Now Serving</div>
+      <div class="now-serving-number" id="nowServing">---</div>
+    </div>
+
+    <div class="next-up">
+      <div class="next-up-label">Up Next</div>
+      <div class="next-up-ticket" id="nextUp">---</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Dr Wai Phyo Maung's Clinic. Thank you for your patience.</p>
+  </footer>
+
+  <script>
+    let lastServingNumber = null;
+    let lastUpdateTime = null;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchDisplay();
+      setInterval(fetchDisplay, 30000);
+      setInterval(updateLastUpdatedText, 1000);
+    });
+
+    async function fetchDisplay() {
+      try {
+        const res = await fetch('/api/queue');
+        const data = await res.json();
+
+        const inConsult = data.patients.find(p => p.status === 'in-consultation');
+        const waiting = data.patients.filter(p => p.status === 'waiting');
+        const next = waiting.length > 0 ? waiting[0] : null;
+
+        const currentNum = inConsult ? inConsult.id : '---';
+        const nextNum = next ? next.id : '---';
+
+        // Check if number changed for animation
+        if (lastServingNumber !== null && lastServingNumber !== currentNum) {
+          const el = document.getElementById('nowServing');
+          el.classList.add('bounce');
+          setTimeout(() => el.classList.remove('bounce'), 500);
+        }
+        lastServingNumber = currentNum;
+
+        document.getElementById('nowServing').textContent = currentNum;
+        document.getElementById('nextUp').textContent = nextNum;
+
+        lastUpdateTime = new Date();
+        updateLastUpdatedText();
+
+      } catch (err) {
+        console.error('Failed to fetch display data:', err);
+      }
+    }
+
+    function updateLastUpdatedText() {
+      if (!lastUpdateTime) return;
+
+      const now = new Date();
+      const diff = Math.floor((now - lastUpdateTime) / 1000);
+
+      let text;
+      if (diff < 5) {
+        text = 'Updated just now';
+      } else if (diff < 60) {
+        text = `Updated ${diff}s ago`;
+      } else {
+        const mins = Math.floor(diff / 60);
+        text = `Updated ${mins}m ago`;
+      }
+
+      document.getElementById('lastUpdated').textContent = text;
+    }
+  </script>
+</body>
+</html>
